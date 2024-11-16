@@ -18,13 +18,13 @@ width = [1, 0]; //0.1
 // Y dimension. grid units (multiples of 42mm) or mm.
 depth = [2, 0]; //0.1
 // Z dimension excluding. grid units (multiples of 7mm) or mm.
-height = [3, 0]; //0.1
+height = [9, 0]; //0.1
 // Fill in solid block (overrides all following options)
 filled_in = "disabled"; //[disabled, enabled, enabledfilllip:"Fill cup and lip"]
 // Wall thickness of outer walls. default, height < 8 0.95, height < 16 1.2, height > 16 1.6 (Zack's design is 0.95 mm)
 wall_thickness = 0;  // .01
 // Remove some or all of lip
-lip_style = "reduced";  // [ normal, reduced, minimum, none:not stackable ]
+lip_style = "normal";  // [ normal, reduced, minimum, none:not stackable ]
 position = "center"; //[default,center,zero]
 //under size the bin top by this amount to allow for better stacking
 zClearance = 0; // 0.1
@@ -36,7 +36,7 @@ chamber_wall_thickness = 1.2;
 //Reduce the wall height by this amount
 chamber_wall_zClearance = 0;//0.1
 // X dimension subdivisions
-vertical_chambers = 1; 
+vertical_chambers = 2;
 vertical_separator_bend_position = 0;
 vertical_separator_bend_angle = 0;
 vertical_separator_bend_separation = 0;
@@ -77,7 +77,7 @@ box_corner_attachments_only = true;
 floor_thickness = 0.7;
 cavity_floor_radius = -1;// .1
 // Efficient floor option saves material and time, but the internal floor is not flat
-efficient_floor = "off";//[off,on,rounded,smooth]
+efficient_floor = "on";//[off,on,rounded,smooth]
 // Enable to subdivide bottom pads to allow half-cell offsets
 half_pitch = true;
 // Removes the internal grid from base the shape
@@ -90,11 +90,11 @@ label_style = "normal"; //[disabled: no label, normal:normal, gflabel:gflabel ba
 // Include overhang for labeling (and specify left/right/center justification)
 label_position = "left"; // [left, right, center, leftchamber, rightchamber, centerchamber]
 // Width, Depth, Height, Radius. Width in Gridfinity units of 42mm, Depth and Height in mm, radius in mm. Width of 0 uses full width. Height of 0 uses Depth, height of -1 uses depth*3/4. 
-label_size = [0,10,0,0.6]; // 0.01
+label_size = [0,9,0,0.6]; // 0.01
 // Size in mm of relief where appropiate. Width, depth, height, radius
 label_relief = [0,0,0,0.6]; // 0.1
 // wall to enable on, front, back, left, right. 0: disabled; 1: enabled;
-label_walls=[0,1,0,0];  //[0:1:1]
+label_walls=[1,1,0,0];  //[0:1:1]
     
 /* [Sliding Lid] */
 sliding_lid_enabled = false;
@@ -109,7 +109,7 @@ sliding_lid_lip_enabled = false;
 
 /* [Finger Slide] */
 // Include larger corner fillet
-fingerslide = "rounded"; //[none, rounded, chamfered]
+fingerslide = "none"; //[none, rounded, chamfered]
 // Radius of the corner fillet
 fingerslide_radius = 8;
 // wall to enable on, front, back, left, right. 0: disabled; 1: enabled;
@@ -125,13 +125,13 @@ tapered_setback = -1;//gridfinity_corner_radius/2;
 // Grid wall patter
 wallpattern_enabled=false;
 // Style of the pattern
-wallpattern_style = "gridrotated"; //[grid, gridrotated, hexgrid, hexgridrotated, voronoi, voronoigrid, voronoihexgrid]
+wallpattern_style = "grid"; //[grid, gridrotated, hexgrid, hexgridrotated, voronoi, voronoigrid, voronoihexgrid]
 // Spacing between pattern
 wallpattern_hole_spacing = 2; //0.1
 // wall to enable on, front, back, left, right.
 wallpattern_walls=[1,1,1,1];  //[0:1:1]
 // Add the pattern to the dividers
-wallpattern_dividers_enabled="disabled"; //[disabled, horizontal, vertical, both] 
+wallpattern_dividers_enabled="disabled"; //[disabled, horizontal, vertical, both]
 //Number of sides of the hole op
 wallpattern_hole_sides = 6; //[4:square, 6:Hex, 64:circle]
 //Size of the hole
@@ -151,14 +151,14 @@ wallcutout_vertical_angle=70;
 //default will be binHeight
 wallcutout_vertical_height=0;
 wallcutout_vertical_corner_radius=5;
-wallcutout_horizontal ="disabled"; //[disabled, enabled, wallsonly, leftonly, rightonly]
+wallcutout_horizontal ="enabled"; //[disabled, enabled, wallsonly, leftonly, rightonly]
 // wall to enable on, front, back, left, right. 0: disabled; Positive: GF units; Negative: ratio length/abs(value)
-wallcutout_horizontal_position=-2;  //0.1
+wallcutout_horizontal_position=1;  //0.1
 //default will be binwidth/2
-wallcutout_horizontal_width=0;
-wallcutout_horizontal_angle=70;
+wallcutout_horizontal_width=10;
+wallcutout_horizontal_angle=45;
 //default will be binHeight
-wallcutout_horizontal_height=0;
+wallcutout_horizontal_height=15;
 wallcutout_horizontal_corner_radius=5;
 
 /* [Extendable] */
