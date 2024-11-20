@@ -18,13 +18,13 @@ width = [1, 0]; //0.1
 // Y dimension. grid units (multiples of 42mm) or mm.
 depth = [2, 0]; //0.1
 // Z dimension excluding. grid units (multiples of 7mm) or mm.
-height = [9, 0]; //0.1
+height = [6, 0]; //0.1
 // Fill in solid block (overrides all following options)
 filled_in = "disabled"; //[disabled, enabled, enabledfilllip:"Fill cup and lip"]
 // Wall thickness of outer walls. default, height < 8 0.95, height < 16 1.2, height > 16 1.6 (Zack's design is 0.95 mm)
 wall_thickness = 0;  // .01
 // Remove some or all of lip
-lip_style = "normal";  // [ normal, reduced, minimum, none:not stackable ]
+lip_style = "reduced";  // [ normal, reduced, minimum, none:not stackable ]
 position = "center"; //[default,center,zero]
 //under size the bin top by this amount to allow for better stacking
 zClearance = 0; // 0.1
@@ -36,7 +36,7 @@ chamber_wall_thickness = 1.2;
 //Reduce the wall height by this amount
 chamber_wall_zClearance = 0;//0.1
 // X dimension subdivisions
-vertical_chambers = 2;
+vertical_chambers = 1;
 vertical_separator_bend_position = 0;
 vertical_separator_bend_angle = 0;
 vertical_separator_bend_separation = 0;
@@ -77,7 +77,7 @@ box_corner_attachments_only = true;
 floor_thickness = 0.7;
 cavity_floor_radius = -1;// .1
 // Efficient floor option saves material and time, but the internal floor is not flat
-efficient_floor = "on";//[off,on,rounded,smooth]
+efficient_floor = "off";//[off,on,rounded,smooth]
 // Enable to subdivide bottom pads to allow half-cell offsets
 half_pitch = true;
 // Removes the internal grid from base the shape
@@ -90,11 +90,11 @@ label_style = "normal"; //[disabled: no label, normal:normal, gflabel:gflabel ba
 // Include overhang for labeling (and specify left/right/center justification)
 label_position = "left"; // [left, right, center, leftchamber, rightchamber, centerchamber]
 // Width, Depth, Height, Radius. Width in Gridfinity units of 42mm, Depth and Height in mm, radius in mm. Width of 0 uses full width. Height of 0 uses Depth, height of -1 uses depth*3/4. 
-label_size = [0,9,0,0.6]; // 0.01
+label_size = [0,10,0,0.6]; // 0.01
 // Size in mm of relief where appropiate. Width, depth, height, radius
 label_relief = [0,0,0,0.6]; // 0.1
 // wall to enable on, front, back, left, right. 0: disabled; 1: enabled;
-label_walls=[1,1,0,0];  //[0:1:1]
+label_walls=[0,1,0,0];  //[0:1:1]
     
 /* [Sliding Lid] */
 sliding_lid_enabled = false;
@@ -109,7 +109,7 @@ sliding_lid_lip_enabled = false;
 
 /* [Finger Slide] */
 // Include larger corner fillet
-fingerslide = "none"; //[none, rounded, chamfered]
+fingerslide = "rounded"; //[none, rounded, chamfered]
 // Radius of the corner fillet
 fingerslide_radius = 8;
 // wall to enable on, front, back, left, right. 0: disabled; 1: enabled;
@@ -125,7 +125,7 @@ tapered_setback = -1;//gridfinity_corner_radius/2;
 // Grid wall patter
 wallpattern_enabled=false;
 // Style of the pattern
-wallpattern_style = "grid"; //[grid, gridrotated, hexgrid, hexgridrotated, voronoi, voronoigrid, voronoihexgrid]
+wallpattern_style = "gridrotated"; //[grid, gridrotated, hexgrid, hexgridrotated, voronoi, voronoigrid, voronoihexgrid]
 // Spacing between pattern
 wallpattern_hole_spacing = 2; //0.1
 // wall to enable on, front, back, left, right.
@@ -151,14 +151,14 @@ wallcutout_vertical_angle=70;
 //default will be binHeight
 wallcutout_vertical_height=0;
 wallcutout_vertical_corner_radius=5;
-wallcutout_horizontal ="enabled"; //[disabled, enabled, wallsonly, leftonly, rightonly]
+wallcutout_horizontal ="disabled"; //[disabled, enabled, wallsonly, leftonly, rightonly]
 // wall to enable on, front, back, left, right. 0: disabled; Positive: GF units; Negative: ratio length/abs(value)
-wallcutout_horizontal_position=1;  //0.1
+wallcutout_horizontal_position=-2;  //0.1
 //default will be binwidth/2
-wallcutout_horizontal_width=10;
-wallcutout_horizontal_angle=45;
+wallcutout_horizontal_width=0;
+wallcutout_horizontal_angle=70;
 //default will be binHeight
-wallcutout_horizontal_height=15;
+wallcutout_horizontal_height=0;
 wallcutout_horizontal_corner_radius=5;
 
 /* [Extendable] */
@@ -182,91 +182,95 @@ enable_help = false;
 module end_of_customizer_opts() {}
 /*<!!end gridfinity_basic_cup!!>*/
 
-SetGridfinityEnvironment(
+intersection() {
+  SetGridfinityEnvironment(
   setColour = set_colour,
   help = enable_help,
-  cutx=cutx,
-  cuty=cuty)
-gridfinity_cup(
-  width=width, depth=depth, height=height,
-  position=position,
-  filled_in=filled_in,
-  label_settings=LabelSettings(
-    labelStyle=label_style, 
-    labelPosition=label_position, 
-    labelSize=label_size,
-    labelRelief=label_relief,
-    labelWalls=label_walls),
-  fingerslide=fingerslide,
-  fingerslide_radius=fingerslide_radius,
-  fingerslide_walls=fingerslide_walls,
+  cutx = cutx,
+  cuty = cuty)
+  gridfinity_cup(
+  width = width, depth = depth, height = height,
+  position = position,
+  filled_in = filled_in,
+  label_settings = LabelSettings(
+  labelStyle = label_style,
+  labelPosition = label_position,
+  labelSize = label_size,
+  labelRelief = label_relief,
+  labelWalls = label_walls),
+  fingerslide = fingerslide,
+  fingerslide_radius = fingerslide_radius,
+  fingerslide_walls = fingerslide_walls,
   cupBase_settings = CupBaseSettings(
-    magnetSize = enable_magnets?magnet_size:[0,0],
-    magnetEasyRelease = magnet_easy_release, 
-    centerMagnetSize = center_magnet_size, 
-    screwSize = enable_screws?screw_size:[0,0],
-    holeOverhangRemedy = hole_overhang_remedy, 
-    cornerAttachmentsOnly = box_corner_attachments_only,
-    floorThickness = floor_thickness,
-    cavityFloorRadius = cavity_floor_radius,
-    efficientFloor=efficient_floor,
-    halfPitch=half_pitch,
-    flatBase=flat_base,
-    spacer=spacer),
-  wall_thickness=wall_thickness,
-  chamber_wall_thickness=chamber_wall_thickness,
-  chamber_wall_zClearance=chamber_wall_zClearance,
+  magnetSize = enable_magnets?magnet_size:[0, 0],
+  magnetEasyRelease = magnet_easy_release,
+  centerMagnetSize = center_magnet_size,
+  screwSize = enable_screws?screw_size:[0, 0],
+  holeOverhangRemedy = hole_overhang_remedy,
+  cornerAttachmentsOnly = box_corner_attachments_only,
+  floorThickness = floor_thickness,
+  cavityFloorRadius = cavity_floor_radius,
+  efficientFloor = efficient_floor,
+  halfPitch = half_pitch,
+  flatBase = flat_base,
+  spacer = spacer),
+  wall_thickness = wall_thickness,
+  chamber_wall_thickness = chamber_wall_thickness,
+  chamber_wall_zClearance = chamber_wall_zClearance,
   vertical_chambers = vertical_chambers,
-  vertical_separator_bend_position=vertical_separator_bend_position,
-  vertical_separator_bend_angle=vertical_separator_bend_angle,
-  vertical_separator_bend_separation=vertical_separator_bend_separation,
-  vertical_separator_cut_depth=vertical_separator_cut_depth,
-  vertical_irregular_subdivisions=vertical_irregular_subdivisions,
-  vertical_separator_config=vertical_separator_config,
-  horizontal_chambers=horizontal_chambers,
-  horizontal_separator_bend_position=horizontal_separator_bend_position,
-  horizontal_separator_bend_angle=horizontal_separator_bend_angle,
-  horizontal_separator_bend_separation=horizontal_separator_bend_separation,
-  horizontal_separator_cut_depth=horizontal_separator_cut_depth,
-  horizontal_irregular_subdivisions=horizontal_irregular_subdivisions,
-  horizontal_separator_config=horizontal_separator_config, 
-  lip_style=lip_style,
-  zClearance=zClearance,
-  tapered_corner=tapered_corner,
+  vertical_separator_bend_position = vertical_separator_bend_position,
+  vertical_separator_bend_angle = vertical_separator_bend_angle,
+  vertical_separator_bend_separation = vertical_separator_bend_separation,
+  vertical_separator_cut_depth = vertical_separator_cut_depth,
+  vertical_irregular_subdivisions = vertical_irregular_subdivisions,
+  vertical_separator_config = vertical_separator_config,
+  horizontal_chambers = horizontal_chambers,
+  horizontal_separator_bend_position = horizontal_separator_bend_position,
+  horizontal_separator_bend_angle = horizontal_separator_bend_angle,
+  horizontal_separator_bend_separation = horizontal_separator_bend_separation,
+  horizontal_separator_cut_depth = horizontal_separator_cut_depth,
+  horizontal_irregular_subdivisions = horizontal_irregular_subdivisions,
+  horizontal_separator_config = horizontal_separator_config,
+  lip_style = lip_style,
+  zClearance = zClearance,
+  tapered_corner = tapered_corner,
   tapered_corner_size = tapered_corner_size,
   tapered_setback = tapered_setback,
-  wallpattern_enabled=wallpattern_enabled,
-  wallpattern_style=wallpattern_style,
-  wallpattern_walls=wallpattern_walls, 
-  wallpattern_dividers_enabled=wallpattern_dividers_enabled,
-  wallpattern_hole_sides=wallpattern_hole_sides,
-  wallpattern_hole_size=wallpattern_hole_size, 
-  wallpattern_hole_spacing=wallpattern_hole_spacing,
-  wallpattern_fill=wallpattern_fill,
-  wallpattern_voronoi_noise=wallpattern_voronoi_noise,
+  wallpattern_enabled = wallpattern_enabled,
+  wallpattern_style = wallpattern_style,
+  wallpattern_walls = wallpattern_walls,
+  wallpattern_dividers_enabled = wallpattern_dividers_enabled,
+  wallpattern_hole_sides = wallpattern_hole_sides,
+  wallpattern_hole_size = wallpattern_hole_size,
+  wallpattern_hole_spacing = wallpattern_hole_spacing,
+  wallpattern_fill = wallpattern_fill,
+  wallpattern_voronoi_noise = wallpattern_voronoi_noise,
   wallpattern_voronoi_radius = wallpattern_voronoi_radius,
-  wallcutout_vertical=wallcutout_vertical,
-  wallcutout_vertical_position=wallcutout_vertical_position,
-  wallcutout_vertical_width=wallcutout_vertical_width,
-  wallcutout_vertical_angle=wallcutout_vertical_angle,
-  wallcutout_vertical_height=wallcutout_vertical_height,
-  wallcutout_vertical_corner_radius=wallcutout_vertical_corner_radius,
-  wallcutout_horizontal=wallcutout_horizontal,
-  wallcutout_horizontal_position=wallcutout_horizontal_position,
-  wallcutout_horizontal_width=wallcutout_horizontal_width,
-  wallcutout_horizontal_angle=wallcutout_horizontal_angle,
-  wallcutout_horizontal_height=wallcutout_horizontal_height,
-  wallcutout_horizontal_corner_radius=wallcutout_horizontal_corner_radius,
+  wallcutout_vertical = wallcutout_vertical,
+  wallcutout_vertical_position = wallcutout_vertical_position,
+  wallcutout_vertical_width = wallcutout_vertical_width,
+  wallcutout_vertical_angle = wallcutout_vertical_angle,
+  wallcutout_vertical_height = wallcutout_vertical_height,
+  wallcutout_vertical_corner_radius = wallcutout_vertical_corner_radius,
+  wallcutout_horizontal = wallcutout_horizontal,
+  wallcutout_horizontal_position = wallcutout_horizontal_position,
+  wallcutout_horizontal_width = wallcutout_horizontal_width,
+  wallcutout_horizontal_angle = wallcutout_horizontal_angle,
+  wallcutout_horizontal_height = wallcutout_horizontal_height,
+  wallcutout_horizontal_corner_radius = wallcutout_horizontal_corner_radius,
   extendable_Settings = ExtendableSettings(
-    extendablexEnabled = extension_x_enabled, 
-    extendablexPosition = extension_x_position, 
-    extendableyEnabled = extension_y_enabled, 
-    extendableyPosition = extension_y_position, 
-    extendableTabsEnabled = extension_tabs_enabled, 
-    extendableTabSize = extension_tab_size),
-  sliding_lid_enabled = sliding_lid_enabled, 
-  sliding_lid_thickness = sliding_lid_thickness, 
-  sliding_min_wall_thickness = sliding_min_wallThickness, 
-  sliding_min_support = sliding_min_support, 
+  extendablexEnabled = extension_x_enabled,
+  extendablexPosition = extension_x_position,
+  extendableyEnabled = extension_y_enabled,
+  extendableyPosition = extension_y_position,
+  extendableTabsEnabled = extension_tabs_enabled,
+  extendableTabSize = extension_tab_size),
+  sliding_lid_enabled = sliding_lid_enabled,
+  sliding_lid_thickness = sliding_lid_thickness,
+  sliding_min_wall_thickness = sliding_min_wallThickness,
+  sliding_min_support = sliding_min_support,
   sliding_clearance = sliding_clearance,
-  sliding_lid_lip_enabled=sliding_lid_lip_enabled);
+  sliding_lid_lip_enabled = sliding_lid_lip_enabled);
+  
+//  cube([500, 500, 500]);
+}

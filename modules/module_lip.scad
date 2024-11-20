@@ -43,37 +43,37 @@ module cupLip(
      
       if (lipStyle == "minimum" || lipStyle == "none") {
         hull() cornercopy(seventeen, num_x, num_y)
-          tz(-fudgeFactor) 
+          tz(-fudgeFactor)
           cylinder(r=innerWallRadius, h=gf_Lip_Height, $fn=32);   // remove entire lip
-      } 
+      }
       else if (lipStyle == "reduced") {
         lowerTaperZ = gf_lip_lower_taper_height;
         hull() cornercopy(seventeen, num_x, num_y)
         union(){
-          tz(lowerTaperZ) 
+          tz(lowerTaperZ)
           cylinder(
-            r1=innerWallRadius, 
-            r2=gf_cup_corner_radius-gf_lip_upper_taper_height, 
+            r1=innerWallRadius,
+            r2=gf_cup_corner_radius-gf_lip_upper_taper_height,
             h=lipSupportThickness, $fn=32);
-          tz(-fudgeFactor) 
+          tz(-fudgeFactor)
           cylinder(
-            r=innerWallRadius, 
+            r=innerWallRadius,
             h=lowerTaperZ+fudgeFactor*2, $fn=32);
         }
-      } 
+      }
       else { // normal
         lowerTaperZ = -gf_lip_height-lipSupportThickness;
         if(lowerTaperZ <= floorht){
           hull() cornercopy(seventeen, num_x, num_y)
-            tz(floorht) 
+            tz(floorht)
             cylinder(r=innerLipRadius, h=-floorht+fudgeFactor*2, $fn=32); // lip
         } else {
           hull() cornercopy(seventeen, num_x, num_y)
-            tz(-gf_lip_height-fudgeFactor) 
+            tz(-gf_lip_height-fudgeFactor)
             cylinder(r=innerLipRadius, h=gf_lip_height+fudgeFactor*2, $fn=32); // lip
 
           hull() cornercopy(seventeen, num_x, num_y)
-            tz(-gf_lip_height-lipSupportThickness-fudgeFactor) 
+            tz(-gf_lip_height-lipSupportThickness-fudgeFactor)
             cylinder(
               r1=innerWallRadius,
               r2=innerLipRadius, h=q+fudgeFactor, $fn=32);   // ... to top of thin wall ...
