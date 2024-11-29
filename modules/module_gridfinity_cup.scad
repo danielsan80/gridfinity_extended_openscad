@@ -976,7 +976,7 @@ module partitioned_cavity(num_x, num_y, num_z,
       
       label_size=calculateLabelSize(label_settings[iLabelSettings_size]);
       labelCornerRadius = label_size[3];
-      clr = 0.05;
+      clr = 0.01;
       lipHeight = 3.75;
       label_thickness = 3;
       ratio=label_thickness/(label_size.y+labelCornerRadius);
@@ -1036,10 +1036,6 @@ module partitioned_cavity(num_x, num_y, num_z,
         }
         
       }
-      
-      
-      
-
     }
   }
 }           
