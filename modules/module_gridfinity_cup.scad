@@ -1034,7 +1034,6 @@ module partitioned_cavity(num_x, num_y, num_z,
           lip_style=lip_style, sliding_lid_settings=sliding_lid_settings, zClearance=zClearance);
           
         }
-        
       }
     }
   }
