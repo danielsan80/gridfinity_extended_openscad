@@ -14,13 +14,13 @@ use <modules/module_gridfinity.scad>
 /*<!!start gridfinity_basic_cup!!>*/
 /* [General Cup] */
 // X dimension. grid units (multiples of 42mm) or mm.
-width = [2, 0]; //0.1
+width = [1, 0]; //0.1
 // Y dimension. grid units (multiples of 42mm) or mm.
-depth = [1, 0]; //0.1
+depth = [2, 0]; //0.1
 // Z dimension excluding. grid units (multiples of 7mm) or mm.
-height = [3, 0]; //0.1
+height = [2, 0]; //0.1
 // Fill in solid block (overrides all following options)
-filled_in = "disabled"; //[disabled, enabled, enabledfilllip:"Fill cup and lip"]
+filled_in = "enabled"; //[disabled, enabled, enabledfilllip:"Fill cup and lip"]
 // Wall thickness of outer walls. default, height < 8 0.95, height < 16 1.2, height > 16 1.6 (Zack's design is 0.95 mm)
 wall_thickness = 0;  // .01
 // Remove some or all of lip
@@ -58,9 +58,9 @@ horizontal_separator_config = "10.5|21|42|50|60";
 /* [Base] */
 
 // Enable magnets
-enable_magnets = true;
+enable_magnets = false;
 // Enable screws
-enable_screws = true;
+enable_screws = false;
 //size of magnet, diameter and height. Zacks original used 6.5 and 2.4
 magnet_size = [6.5, 2.4];  // .1
 //create relief for magnet removal
@@ -79,14 +79,14 @@ cavity_floor_radius = -1;// .1
 // Efficient floor option saves material and time, but the internal floor is not flat
 efficient_floor = "off";//[off,on,rounded,smooth]
 // Enable to subdivide bottom pads to allow half-cell offsets
-half_pitch = false;
+half_pitch = true;
 // Removes the internal grid from base the shape
 flat_base = false;
 // Remove floor to create a vertical spacer
 spacer = false;
 
 /* [Label] */
-label_style = "normal"; //[disabled: no label, normal:normal, gflabel:gflabel basic label, pred:pred - labels by pred, cullenect:Cullenect click labels V2,  cullenect_legacy:Cullenect click labels v1]
+label_style = "disabled"; //[disabled: no label, normal:normal, gflabel:gflabel basic label, pred:pred - labels by pred, cullenect:Cullenect click labels V2,  cullenect_legacy:Cullenect click labels v1]
 // Include overhang for labeling (and specify left/right/center justification)
 label_position = "left"; // [left, right, center, leftchamber, rightchamber, centerchamber]
 // Width, Depth, Height, Radius. Width in Gridfinity units of 42mm, Depth and Height in mm, radius in mm. Width of 0 uses full width. Height of 0 uses Depth, height of -1 uses depth*3/4. 
@@ -182,6 +182,39 @@ enable_help = false;
 module end_of_customizer_opts() {}
 /*<!!end gridfinity_basic_cup!!>*/
 
+module cr2032() {
+  tz(gf_zpitch*height[0]-fudgeFactor*2)
+//  translate([-5,0,0])
+  translate([0,0,1.6])
+  rotate([90,0,0])
+  cylinder(d=20, h=3.20, $fn=100, center=true);
+}
+
+module cr2032_cavities() {
+  n = 7;
+  item_margin = 2.14;
+  item_h = 3.20;
+  range = [-5,5];
+  
+  for (i = [0:n-1]) {
+    ratio = cos(i/(n-1)*90);
+    
+    
+    translate([range[0]+(range[1]-range[0])*ratio,0,0])
+    translate([0,i*(item_h+item_margin),0])
+    translate([0,(item_h+item_margin)/2,0])
+    cr2032();
+    
+    translate([-range[0]-(range[1]-range[0])*(1-ratio),0,0])
+    translate([0,-i*(item_h+item_margin),0])
+    translate([0,-(item_h+item_margin)/2,0])
+    cr2032();
+  }
+}
+
+
+difference() {
+
 SetGridfinityEnvironment(
   setColour = set_colour,
   help = enable_help,
@@ -192,8 +225,8 @@ gridfinity_cup(
   position=position,
   filled_in=filled_in,
   label_settings=LabelSettings(
-    labelStyle=label_style, 
-    labelPosition=label_position, 
+    labelStyle=label_style,
+    labelPosition=label_position,
     labelSize=label_size,
     labelRelief=label_relief,
     labelWalls=label_walls),
@@ -202,10 +235,10 @@ gridfinity_cup(
   fingerslide_walls=fingerslide_walls,
   cupBase_settings = CupBaseSettings(
     magnetSize = enable_magnets?magnet_size:[0,0],
-    magnetEasyRelease = magnet_easy_release, 
-    centerMagnetSize = center_magnet_size, 
+    magnetEasyRelease = magnet_easy_release,
+    centerMagnetSize = center_magnet_size,
     screwSize = enable_screws?screw_size:[0,0],
-    holeOverhangRemedy = hole_overhang_remedy, 
+    holeOverhangRemedy = hole_overhang_remedy,
     cornerAttachmentsOnly = box_corner_attachments_only,
     floorThickness = floor_thickness,
     cavityFloorRadius = cavity_floor_radius,
@@ -229,7 +262,7 @@ gridfinity_cup(
   horizontal_separator_bend_separation=horizontal_separator_bend_separation,
   horizontal_separator_cut_depth=horizontal_separator_cut_depth,
   horizontal_irregular_subdivisions=horizontal_irregular_subdivisions,
-  horizontal_separator_config=horizontal_separator_config, 
+  horizontal_separator_config=horizontal_separator_config,
   lip_style=lip_style,
   zClearance=zClearance,
   tapered_corner=tapered_corner,
@@ -237,10 +270,10 @@ gridfinity_cup(
   tapered_setback = tapered_setback,
   wallpattern_enabled=wallpattern_enabled,
   wallpattern_style=wallpattern_style,
-  wallpattern_walls=wallpattern_walls, 
+  wallpattern_walls=wallpattern_walls,
   wallpattern_dividers_enabled=wallpattern_dividers_enabled,
   wallpattern_hole_sides=wallpattern_hole_sides,
-  wallpattern_hole_size=wallpattern_hole_size, 
+  wallpattern_hole_size=wallpattern_hole_size,
   wallpattern_hole_spacing=wallpattern_hole_spacing,
   wallpattern_fill=wallpattern_fill,
   wallpattern_voronoi_noise=wallpattern_voronoi_noise,
@@ -258,15 +291,26 @@ gridfinity_cup(
   wallcutout_horizontal_height=wallcutout_horizontal_height,
   wallcutout_horizontal_corner_radius=wallcutout_horizontal_corner_radius,
   extendable_Settings = ExtendableSettings(
-    extendablexEnabled = extension_x_enabled, 
-    extendablexPosition = extension_x_position, 
-    extendableyEnabled = extension_y_enabled, 
-    extendableyPosition = extension_y_position, 
-    extendableTabsEnabled = extension_tabs_enabled, 
+    extendablexEnabled = extension_x_enabled,
+    extendablexPosition = extension_x_position,
+    extendableyEnabled = extension_y_enabled,
+    extendableyPosition = extension_y_position,
+    extendableTabsEnabled = extension_tabs_enabled,
     extendableTabSize = extension_tab_size),
-  sliding_lid_enabled = sliding_lid_enabled, 
-  sliding_lid_thickness = sliding_lid_thickness, 
-  sliding_min_wall_thickness = sliding_min_wallThickness, 
-  sliding_min_support = sliding_min_support, 
+  sliding_lid_enabled = sliding_lid_enabled,
+  sliding_lid_thickness = sliding_lid_thickness,
+  sliding_min_wall_thickness = sliding_min_wallThickness,
+  sliding_min_support = sliding_min_support,
   sliding_clearance = sliding_clearance,
   sliding_lid_lip_enabled=sliding_lid_lip_enabled);
+
+  color("red")
+  cr2032_cavities();
+//  cube([500,500,500]);
+translate([0,0,-2])
+tz(gf_zpitch*height[0]-fudgeFactor*2)
+translate([-13,0,0])
+rotate([0,0,90])
+linear_extrude(5)
+text(text="CR2032", font="Bitstream Vera Sans:style=Bold", size=5, $fn=100, valign="center", halign="center");
+}
