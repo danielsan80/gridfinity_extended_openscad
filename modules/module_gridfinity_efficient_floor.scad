@@ -117,21 +117,21 @@ module EfficientFloor(
     
     // tapered top portion
     union() {
-      tz(5+floor_thickness-fudgeFactor) 
-      cornercopy(num_x=num_x, num_y=num_y, r=seventeen) 
+      tz(5+floor_thickness-fudgeFactor)
+      cornercopy(num_x=num_x, num_y=num_y, r=seventeen)
       cylinder(r=cornerRadius, h=4);
       
       // tapered top portion
       tz(floor_thickness+cornerRadius)
       hull() {
-        cornercopy(num_x=num_x, num_y=num_y, r=seventeen-cornerRadius) 
+        cornercopy(num_x=num_x, num_y=num_y, r=seventeen-cornerRadius)
         sphere(r=cornerRadius);
-          
+        
         tz(2.5)
         union(){
-          cornercopy(num_x=num_x, num_y=num_y, r=seventeen) 
+          cornercopy(num_x=num_x, num_y=num_y, r=seventeen)
             cylinder(r=cornerRadius, h=cornerRadius);
-          cornercopy(num_x=num_x, num_y=num_y, r=seventeen) 
+          cornercopy(num_x=num_x, num_y=num_y, r=seventeen)
             sphere(r=cornerRadius);
         }
       }
@@ -180,9 +180,9 @@ module EfficientFloor(
     taperTopPos = 5-(+2.5-1.15-margins);
     union(){
       // establishes floor
-      tz(floor_thickness) 
+      tz(floor_thickness)
       hull(){
-        cornercopy(num_x=num_x, num_y=num_y, r=seventeen-0.5) 
+        cornercopy(num_x=num_x, num_y=num_y, r=seventeen-0.5)
         roundedCylinder(
           h=3,
           r=1,
@@ -191,35 +191,35 @@ module EfficientFloor(
       
       // tapered top portion
      hull() {
-        /*tz(3) 
-        cornercopy(num_x=num_x, num_y=num_y, r=seventeen-0.5) 
+        /*tz(3)
+        cornercopy(num_x=num_x, num_y=num_y, r=seventeen-0.5)
         cylinder(r=1, h=1);*/
         
         //Not sure why this was changed to a sphere
-        tz(3+1/2) 
-          cornercopy(num_x=num_x, num_y=num_y, r=seventeen-0.5) 
-          sphere(r=1); 
+        tz(3+1/2)
+          cornercopy(num_x=num_x, num_y=num_y, r=seventeen-0.5)
+          sphere(r=1);
 
-        tz(taperTopPos) 
-          cornercopy(num_x=num_x, num_y=num_y, r=seventeen) 
+        tz(taperTopPos)
+          cornercopy(num_x=num_x, num_y=num_y, r=seventeen)
           cylinder(r=cornerRadius, h=4);
-      }          
+      }
 
-      tz(taperTopPos) 
+      tz(taperTopPos)
       if(floorRounded){
         maxRoundOver = 1.25;
         champherRadius = min(efficientFloorGridHeight-taperTopPos,maxRoundOver);
 
         translate([
           gf_pitch/2,
-          gf_pitch/2,
+          gf_pitch,
           efficientFloorGridHeight-taperTopPos > maxRoundOver ? efficientFloorGridHeight-taperTopPos-champherRadius : 0])
         roundedNegativeChampher(
-          champherRadius = champherRadius, 
+          champherRadius = champherRadius,
           size=[
             (seventeen*2+(topChampherCornerRadius)*2+gf_pitch*(num_x-1)),
             (seventeen*2+(topChampherCornerRadius)*2+gf_pitch*(num_y-1))],
-          cornerRadius = cornerRadius, 
+          cornerRadius = cornerRadius,
           height = 4);
       }
     }
