@@ -23,6 +23,8 @@ height = [3, 0]; //0.1
 filled_in = "disabled"; //[disabled, enabled, enabledfilllip:"Fill cup and lip"]
 // Wall thickness of outer walls. default, height < 8 0.95, height < 16 1.2, height > 16 1.6 (Zack's design is 0.95 mm)
 wall_thickness = 0;  // .01
+// Remove some or all of lip
+lip_style = "reduced";  // [ normal, reduced, minimum, none:not stackable ]
 //under size the bin top by this amount to allow for better stacking
 headroom = 0.8; // 0.1
 
@@ -83,9 +85,9 @@ divider_slot_spanning = 2;
 
 /* [Base] */
 // Enable magnets
-enable_magnets = true;
+enable_magnets = false;
 // Enable screws
-enable_screws = true;
+enable_screws = false;
 //size of magnet, diameter and height. Zack's original used 6.5 and 2.4
 magnet_size = [6.5, 2.4];  // .1
 //create relief for magnet removal
@@ -102,13 +104,13 @@ box_corner_attachments_only = true;
 floor_thickness = 0.7;
 cavity_floor_radius = -1;// .1
 // Efficient floor option saves material and time, but the internal floor is not flat
-efficient_floor = "off";//[off,on,rounded,smooth]
+efficient_floor = "on";//[off,on,rounded,smooth]
 // Enable to subdivide bottom pads to allow half-cell offsets
-half_pitch = false;
+half_pitch = true;
 // Removes the internal grid from base the shape
 flat_base = "off"; // [off, gridfinity:gridfinity stackable, rounded]
 // Remove floor to create a vertical spacer
-spacer = false;
+spacer = true;
 //Pads smaller than this will not be rendered as it interferes with the baseplate. Ensure appropriate support is added in slicer.
 minimum_printable_pad_size = 0.2;
 
@@ -178,7 +180,7 @@ wallpattern_fill = "none"; //[none, space, crop, crophorizontal, cropvertical, c
 wallpattern_border = 0;
 //grid pattern hole taper
 wallpattern_pattern_grid_chamfer = 0; //0.1
-//voronoi pattern noise, 
+//voronoi pattern noise,
 wallpattern_pattern_voronoi_noise = 0.75; //0.01
 //brick pattern center weight
 wallpattern_pattern_brick_weight = 5;
@@ -203,7 +205,7 @@ floorpattern_fill = "crop"; //[none, space, crop, crophorizontal, cropvertical, 
 floorpattern_border = 0;
 //grid pattern hole taper
 floorpattern_pattern_grid_chamfer = 0; //0.1
-//voronoi pattern noise, 
+//voronoi pattern noise,
 floorpattern_pattern_voronoi_noise = 0.75; //0.01
 //brick pattern center weight
 floorpattern_pattern_brick_weight = 5;
@@ -269,11 +271,11 @@ set_colour = "enable"; //[disabled, enable, preview, lip]
 //where to render the model
 render_position = "center"; //[default,center,zero]
 // minimum angle for a fragment (fragments = 360/fa).  Low is more fragments 
-fa = 6; 
+fa = 6;
 // minimum size of a fragment.  Low is more fragments
-fs = 0.4; 
+fs = 0.4;
 // number of fragments, overrides $fa and $fs
-fn = 0;  
+fn = 0;
 // set random seed for 
 random_seed = 0; //0.0001
 // force render on costly components
@@ -284,9 +286,9 @@ module end_of_customizer_opts() {}
 /*<!!end gridfinity_basic_cup!!>*/
 
 //Some online generators do not like direct setting of fa,fs,fn
-$fa = fa; 
-$fs = fs; 
-$fn = fn;  
+$fa = fa;
+$fs = fs;
+$fn = fn;
 
 set_environment(
   width = width,
@@ -323,7 +325,7 @@ gridfinity_cup(
     cavityFloorRadius = cavity_floor_radius,
     efficientFloor=efficient_floor,
     halfPitch=half_pitch,
-    flatBase=flat_base,
+    flatBase=flat_base!="off",
     spacer=spacer,
     minimumPrintablePadSize=minimum_printable_pad_size,
     flatBaseRoundedRadius = flat_base_rounded_radius,
@@ -356,10 +358,10 @@ gridfinity_cup(
   horizontal_irregular_subdivisions=horizontal_irregular_subdivisions,
   horizontal_separator_config=horizontal_separator_config, 
   lip_settings = LipSettings(
-    lipStyle=lip_style, 
-    lipSideReliefTrigger=lip_side_relief_trigger, 
-    lipTopReliefHeight=lip_top_relief_height, 
-    lipTopReliefWidth=lip_top_relief_width, 
+    lipStyle=lip_style,
+    lipSideReliefTrigger=lip_side_relief_trigger,
+    lipTopReliefHeight=lip_top_relief_height,
+    lipTopReliefWidth=lip_top_relief_width,
     lipNotch=lip_top_notches),
   headroom=headroom,
   tapered_corner=tapered_corner,
@@ -371,7 +373,7 @@ gridfinity_cup(
     patternEnabled = wallpattern_enabled, 
     patternStyle = wallpattern_style, 
     patternFill = wallpattern_fill,
-    patternBorder = wallpattern_border, 
+    patternBorder = wallpattern_border,
     patternHoleSize = wallpattern_hole_size, 
     patternHoleSides = wallpattern_hole_sides,
     patternHoleSpacing = wallpattern_hole_spacing, 
@@ -384,7 +386,7 @@ gridfinity_cup(
     patternEnabled = floorpattern_enabled, 
     patternStyle = floorpattern_style, 
     patternFill = floorpattern_fill,
-    patternBorder = floorpattern_border, 
+    patternBorder = floorpattern_border,
     patternHoleSize = floorpattern_hole_size, 
     patternHoleSides = floorpattern_hole_sides,
     patternHoleSpacing = floorpattern_hole_spacing, 
