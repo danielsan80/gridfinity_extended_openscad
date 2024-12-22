@@ -6,9 +6,9 @@ use <modules/module_gridfinity_baseplate.scad>
 // Plate Style
 Base_Plate_Options = "default";//[default:Efficient base, cnclaser:CNC or Laser cut]
 // X dimension. grid units (multiples of 42mm) or mm.
-Width = [2, 0]; //0.1
+Width = [4, 0]; //0.1
 // Y dimension. grid units (multiples of 42mm) or mm.
-Depth = [1, 0]; //0.1
+Depth = [4, 0]; //0.1
 oversize_method = "fill"; //[crop, fill]
 position_fill_grid_x = "near";//[near, center, far]
 position_fill_grid_y = "near";//[near, center, far]
@@ -24,16 +24,16 @@ plate_corner_radius = 3.75; //[0:0.01:3.75]
 
 /* [Base Plate Options] */
 // Enable magnets in the bin corner
-Enable_Magnets = true;
+Enable_Magnets = false;
 //size of magnet, diameter and height. Zacks original used 6.5 and 2.4 
 Magnet_Size = [6.5, 2.4];  // .1
 
 //Enable screws in the bin corner under the magnets
-Corner_Screw_Enabled = true;
+Corner_Screw_Enabled = false;
 //Enable hold down screw in the center
-Center_Screw_Enabled = true;
+Center_Screw_Enabled = false;
 //Enable cavity to place frame weights
-Enable_Weight = true;
+Enable_Weight = false;
 
 /* [Base Plate Clips - POC don't use yet]*/
 //This feature is not yet finalized, or working properly. 
