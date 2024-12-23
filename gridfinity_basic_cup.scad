@@ -18,7 +18,7 @@ width = [1, 0]; //0.1
 // Y dimension. grid units (multiples of 42mm) or mm.
 depth = [2, 0]; //0.1
 // Z dimension excluding. grid units (multiples of 7mm) or mm.
-height = [2, 0]; //0.1
+height = [3, 0]; //0.1
 // Fill in solid block (overrides all following options)
 filled_in = "enabled"; //[disabled, enabled, enabledfilllip:"Fill cup and lip"]
 // Wall thickness of outer walls. default, height < 8 0.95, height < 16 1.2, height > 16 1.6 (Zack's design is 0.95 mm)
@@ -199,37 +199,120 @@ enable_help = "disabled"; //[info,debug,trace]
 module end_of_customizer_opts() {}
 /*<!!end gridfinity_basic_cup!!>*/
 
-module cr2032() {
-  tz(gf_zpitch*height[0]-fudgeFactor*2)
-//  translate([-5,0,0])
-  translate([0,0,1.6])
-  rotate([90,0,0])
-  cylinder(d=20, h=3.20, $fn=100, center=true);
+
+module usba() {
+  w=4.8;
+  h=14;
+  l=13.2;
+  m=0.8;
+  fix = 0.01;
+  
+  
+  translate([0,0,0.05])
+  tz(gf_zpitch*height[0]-fudgeFactor*2) {
+
+    translate([-l/2,-w/2,-h])
+    cube([l, w, h]);
+    
+    hull() {
+      translate([-l/2-m,-w/2-m,0])
+      cube([l+2*m, w+2*m, fix]);
+ 
+      translate([-l/2,-w/2,-m])
+      cube([l, w, fix]);
+    }
+    
+  }
 }
 
-module cr2032_cavities() {
-  n = 7;
-  item_margin = 2.14;
-  item_h = 3.20;
-  range = [-5,5];
+module usbb() {
+  w=2.3;
+  h=8;
+  l=7.2;
+  m=0.8;
+  fix = 0.01;
   
-  for (i = [0:n-1]) {
-    ratio = cos(i/(n-1)*90);
+  
+  translate([0,0,0.05])
+  tz(gf_zpitch*height[0]-fudgeFactor*2) {
     
+    translate([-l/2,-w/2,-h])
+    cube([l, w, h]);
     
-    translate([range[0]+(range[1]-range[0])*ratio,0,0])
-    translate([0,i*(item_h+item_margin),0])
-    translate([0,(item_h+item_margin)/2,0])
-    cr2032();
+    hull() {
+      translate([-l/2-m,-w/2-m,0])
+      cube([l+2*m, w+2*m, fix]);
+      
+      translate([-l/2,-w/2,-m])
+      cube([l, w, fix]);
+    }
     
-    translate([-range[0]-(range[1]-range[0])*(1-ratio),0,0])
-    translate([0,-i*(item_h+item_margin),0])
-    translate([0,-(item_h+item_margin)/2,0])
-    cr2032();
+  }
+}
+
+module usbc() {
+  d=2.7;
+  h=8;
+  w=8.6;
+  m=0.8;
+  fix = 0.01;
+  
+  
+  translate([0,0,0.05])
+  tz(gf_zpitch*height[0]-fudgeFactor*2) {
+  
+    translate([-w/2+d/2,0,-h])
+    cylinder(d=d, h=h, $fn=100);
+    translate([w/2-d/2,0,-h])
+    cylinder(d=d, h=h, $fn=100);
+    translate([-w/2+d/2,-d/2,-h])
+    cube([w-d, d, h]);
+    
+    hull() {
+      union() {
+        translate([-w/2+d/2,0,0])
+        cylinder(d=d+2*m, h=fix, $fn=100);
+        translate([w/2-d/2,0,0])
+        cylinder(d=d+2*m, h=fix, $fn=100);
+        translate([-w/2+d/2,-d/2-m,0])
+        cube([w-d, d+2*m, fix]);
+      }
+      
+      union() {
+        translate([-w/2+d/2,0,-m])
+        cylinder(d=d, h=fix, $fn=100);
+        translate([w/2-d/2,0,-m])
+        cylinder(d=d, h=fix, $fn=100);
+        translate([-w/2+d/2,-d/2,-m])
+        cube([w-d, d, fix]);
+      }
+    }
+    
   }
 }
 
 
+
+
+module usb_cavities() {
+  n = 7;
+
+  for (i = [0:n-1]) {
+    
+    translate([range[0]+(range[1]-range[0])*ratio,0,0])
+    translate([0,i*(item_h+item_margin),0])
+    translate([0,(item_h+item_margin)/2,0])
+    union() {
+      usba();
+      translate([0,-6,0])
+      usbb();
+      translate([0,6,0])
+      usbc();
+    }
+  }
+}
+
+intersection() {
 difference() {
 
 SetGridfinityEnvironment(
@@ -333,12 +416,11 @@ gridfinity_cup(
     baseTextDepth = text_depth));
 
   color("red")
-  cr2032_cavities();
+  usb_cavities();
 //  cube([500,500,500]);
-translate([0,0,-2])
+}
 tz(gf_zpitch*height[0]-fudgeFactor*2)
-translate([-13,0,0])
-rotate([0,0,90])
-linear_extrude(5)
-text(text="CR2032", font="Bitstream Vera Sans:style=Bold", size=5, $fn=100, valign="center", halign="center");
+
+cube([16,17,29.3], center=true);
+
 }
