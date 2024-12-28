@@ -24,7 +24,7 @@ filled_in = "enabled"; //[disabled, enabled, enabledfilllip:"Fill cup and lip"]
 // Wall thickness of outer walls. default, height < 8 0.95, height < 16 1.2, height > 16 1.6 (Zack's design is 0.95 mm)
 wall_thickness = 0;  // .01
 // Remove some or all of lip
-lip_style = "normal";  // [ normal, reduced, minimum, none:not stackable ]
+lip_style = "none";  // [ normal, reduced, minimum, none:not stackable ]
 //under size the bin top by this amount to allow for better stacking
 zClearance = 0; // 0.1
 //assign colours to the bin, will may 
@@ -203,7 +203,7 @@ module end_of_customizer_opts() {}
 module usba() {
   w=4.8;
   h=14;
-  l=13.2;
+  l=12.4;
   m=0.8;
   fix = 0.01;
   
@@ -291,28 +291,54 @@ module usbc() {
   }
 }
 
+module usba_cavity() {
+  usba();
+}
+module usbb_cavity() {
+  translate([0,5.6,0])
+  usbb();
+}
+module usbc_cavity() {
+  translate([0,5.7,0])
+  usbc();
+}
+
 
 
 
 module usb_cavities() {
-  n = 7;
+  n = 6;
+  
+  offset = 4.7;
+  os = [10, 13.3];
 
   for (i = [0:n-1]) {
-    
-    translate([range[0]+(range[1]-range[0])*ratio,0,0])
-    translate([0,i*(item_h+item_margin),0])
-    translate([0,(item_h+item_margin)/2,0])
+    translate([0,offset,0])
+    translate([0,-os.y*ceil(n/2),0])
     union() {
-      usba();
-      translate([0,-6,0])
-      usbb();
-      translate([0,6,0])
-      usbc();
+      translate([os.x,i*os.y,0])
+      union() {
+        usba_cavity();
+        if (i%2==0) {
+          usbc_cavity();
+        } else {
+          usbb_cavity();
+        }
+      }
+      translate([-os.x,i*os.y,0])
+      union() {
+        usba_cavity();
+        if (i%2==1) {
+          usbc_cavity();
+        } else {
+          usbb_cavity();
+        }
+      }
     }
+    
   }
 }
 
-intersection() {
 difference() {
 
 SetGridfinityEnvironment(
@@ -418,9 +444,4 @@ gridfinity_cup(
   color("red")
   usb_cavities();
 //  cube([500,500,500]);
-}
-tz(gf_zpitch*height[0]-fudgeFactor*2)
-
-cube([16,17,29.3], center=true);
-
 }
