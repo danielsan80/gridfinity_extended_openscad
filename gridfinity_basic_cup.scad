@@ -208,24 +208,23 @@ module cr2032() {
 }
 
 module cr2032_cavities() {
-  n = 7;
-  item_margin = 2.14;
-  item_h = 3.20;
-  range = [-5,5];
-  
-  for (i = [0:n-1]) {
-    ratio = cos(i/(n-1)*90);
-    
-    
-    translate([range[0]+(range[1]-range[0])*ratio,0,0])
-    translate([0,i*(item_h+item_margin),0])
-    translate([0,(item_h+item_margin)/2,0])
-    cr2032();
-    
-    translate([-range[0]-(range[1]-range[0])*(1-ratio),0,0])
-    translate([0,-i*(item_h+item_margin),0])
-    translate([0,-(item_h+item_margin)/2,0])
-    cr2032();
+  rows = 4;
+  cols = 5;
+  angle = 73;
+  row_gap = 8;
+  row_offset = 0;
+  row_start = -row_gap*rows/2+row_gap/2;
+  col_gap = 13;
+  col_offset = 0;
+  col_start = -col_gap*cols/2+col_gap/2;
+
+  for (i = [0:rows-1]) {
+    for (j = [0:cols-1]) {
+      translate([0, col_offset+col_start+j*col_gap, 0])
+      translate([row_offset+row_start+i*row_gap, 0, 0])
+      rotate([0, 0, angle])
+      cr2032();
+    }
   }
 }
 
@@ -335,10 +334,10 @@ gridfinity_cup(
   color("red")
   cr2032_cavities();
 //  cube([500,500,500]);
-translate([0,0,-2])
-tz(gf_zpitch*height[0]-fudgeFactor*2)
-translate([-13,0,0])
-rotate([0,0,90])
-linear_extrude(5)
-text(text="CR2032", font="Bitstream Vera Sans:style=Bold", size=5, $fn=100, valign="center", halign="center");
+//translate([0,0,-2])
+//tz(gf_zpitch*height[0]-fudgeFactor*2)
+//translate([-13,0,0])
+//rotate([0,0,90])
+//linear_extrude(5)
+//text(text="CR2032", font="Bitstream Vera Sans:style=Bold", size=5, $fn=100, valign="center", halign="center");
 }
