@@ -199,16 +199,16 @@ enable_help = "disabled"; //[info,debug,trace]
 module end_of_customizer_opts() {}
 /*<!!end gridfinity_basic_cup!!>*/
 
-module cr2032() {
+module cr2025() {
   tz(gf_zpitch*height[0]-fudgeFactor*2)
-//  translate([-5,0,0])
+  //  translate([-5,0,0])
   translate([0,0,1.6])
   rotate([90,0,0])
-  cylinder(d=20, h=3.20, $fn=100, center=true);
+  cylinder(d=20, h=2.55, $fn=100, center=true);
 }
 
 angle = 73;
-module cr2032_cavities() {
+module cr2025_cavities() {
   rows = 4;
   cols = 5;
   angle = angle;
@@ -224,7 +224,7 @@ module cr2032_cavities() {
       translate([0, col_offset+col_start+j*col_gap, 0])
       translate([row_offset+row_start+i*row_gap, 0, 0])
       rotate([0, 0, angle])
-      cr2032();
+      cr2025();
     }
   }
 }
@@ -333,12 +333,12 @@ gridfinity_cup(
     baseTextDepth = text_depth));
 
   color("red")
-  cr2032_cavities();
+  cr2025_cavities();
 //  cube([500,500,500]);
 translate([0,0,-2])
 tz(gf_zpitch*height[0]-fudgeFactor*2)
 translate([-14.5,31.2,0])
 rotate([0,0,angle])
 linear_extrude(5)
-text(text="CR2032", font="Bitstream Vera Sans:style=Bold", size=2.7, $fn=100, valign="center", halign="center");
+text(text="CR2025", font="Bitstream Vera Sans:style=Bold", size=2.7, $fn=100, valign="center", halign="center");
 }
