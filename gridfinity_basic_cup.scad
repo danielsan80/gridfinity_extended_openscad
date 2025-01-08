@@ -207,10 +207,11 @@ module cr2032() {
   cylinder(d=20, h=3.20, $fn=100, center=true);
 }
 
+angle = 73;
 module cr2032_cavities() {
   rows = 4;
   cols = 5;
-  angle = 73;
+  angle = angle;
   row_gap = 8;
   row_offset = 0;
   row_start = -row_gap*rows/2+row_gap/2;
@@ -334,10 +335,10 @@ gridfinity_cup(
   color("red")
   cr2032_cavities();
 //  cube([500,500,500]);
-//translate([0,0,-2])
-//tz(gf_zpitch*height[0]-fudgeFactor*2)
-//translate([-13,0,0])
-//rotate([0,0,90])
-//linear_extrude(5)
-//text(text="CR2032", font="Bitstream Vera Sans:style=Bold", size=5, $fn=100, valign="center", halign="center");
+translate([0,0,-2])
+tz(gf_zpitch*height[0]-fudgeFactor*2)
+translate([-14.5,31.2,0])
+rotate([0,0,angle])
+linear_extrude(5)
+text(text="CR2032", font="Bitstream Vera Sans:style=Bold", size=2.7, $fn=100, valign="center", halign="center");
 }
