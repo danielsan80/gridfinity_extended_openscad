@@ -16,9 +16,9 @@ use <modules/module_gridfinity.scad>
 // X dimension. grid units (multiples of 42mm) or mm.
 width = [1, 0]; //0.1
 // Y dimension. grid units (multiples of 42mm) or mm.
-depth = [2, 0]; //0.1
+depth = [1, 0]; //0.1
 // Z dimension excluding. grid units (multiples of 7mm) or mm.
-height = [2, 0]; //0.1
+height = [3, 0]; //0.1
 // Fill in solid block (overrides all following options)
 filled_in = "enabled"; //[disabled, enabled, enabledfilllip:"Fill cup and lip"]
 // Wall thickness of outer walls. default, height < 8 0.95, height < 16 1.2, height > 16 1.6 (Zack's design is 0.95 mm)
@@ -199,24 +199,22 @@ enable_help = "disabled"; //[info,debug,trace]
 module end_of_customizer_opts() {}
 /*<!!end gridfinity_basic_cup!!>*/
 
-module cr2025() {
+module v23ga() {
   tz(gf_zpitch*height[0]-fudgeFactor*2)
-  //  translate([-5,0,0])
-  translate([0,0,1.6])
-  rotate([90,0,0])
-  cylinder(d=20, h=2.55, $fn=100, center=true);
+  translate([0,0,-1])
+  cylinder(d=10.50, h=28, $fn=100, center=true);
 }
 
 angle = 73;
-module cr2025_cavities() {
-  rows = 4;
-  cols = 5;
+module v23ga_cavities() {
+  rows = 3;
+  cols = 3;
   angle = angle;
-  row_gap = 8;
+  row_gap = 11.5;
   row_offset = 0;
   row_start = -row_gap*rows/2+row_gap/2;
-  col_gap = 13;
-  col_offset = 0;
+  col_gap = 11.5;
+  col_offset = 0;//-2;
   col_start = -col_gap*cols/2+col_gap/2;
 
   for (i = [0:rows-1]) {
@@ -224,7 +222,7 @@ module cr2025_cavities() {
       translate([0, col_offset+col_start+j*col_gap, 0])
       translate([row_offset+row_start+i*row_gap, 0, 0])
       rotate([0, 0, angle])
-      cr2025();
+      v23ga();
     }
   }
 }
@@ -333,12 +331,12 @@ gridfinity_cup(
     baseTextDepth = text_depth));
 
   color("red")
-  cr2025_cavities();
+  v23ga_cavities();
 //  cube([500,500,500]);
-translate([0,0,-2])
 tz(gf_zpitch*height[0]-fudgeFactor*2)
-translate([-14.5,31.2,0])
-rotate([0,0,angle])
-linear_extrude(5)
-text(text="CR2025", font="Bitstream Vera Sans:style=Bold", size=2.7, $fn=100, valign="center", halign="center");
+translate([0,-19.75,-5])
+//rotate([0,0,angle])
+rotate([90,0,0])
+linear_extrude(7)
+text(text="V23GA", font="Bitstream Vera Sans:style=Bold", size=2.7, $fn=100, valign="center", halign="center");
 }
