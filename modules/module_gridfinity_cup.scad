@@ -881,6 +881,35 @@ module cutout_pattern(
   }
 }
 
+clr = 0.01;
+lipHeight = 3.75;
+label_thickness = 3;
+
+function labelSize(label_settings=[]) =calculateLabelSize(label_settings[iLabelSettings_size]);
+function cupLipOffset(label_settings=[]) = [0,0, -lipHeight/2-label_thickness/2-labelSize(label_settings[iLabelSettings_size])];
+function underCupLibRatio() = label_thickness/(label_size.y+labelCornerRadius);
+
+module underCupLip(
+    num_x,
+    num_y,
+    num_z,
+    label_settings=[],
+    wall_thickness=default_wall_thickness,
+    vertical_separator_positions = [],
+    horizontal_separator_positions = [],
+    lip_style=default_lip_style,
+ ) {
+
+  translate( cupLipOffset())
+  tz(gf_zpitch * num_z - fudgeFactor * 2)
+  cupLip(
+  num_x = num_x,
+  num_y = num_y,
+  lipStyle = lip_style,
+  wall_thickness = wall_thickness);
+
+}
+
 module partitioned_cavity(num_x, num_y, num_z, 
     label_settings=[],
     cupBase_settings=[],
@@ -974,23 +1003,19 @@ module partitioned_cavity(num_x, num_y, num_z,
           bend_separation = horizontal_separator_bend_separation,
           cut_depth = horizontal_separator_cut_depth);
       
-      label_size=calculateLabelSize(label_settings[iLabelSettings_size]);
-      labelCornerRadius = label_size[3];
-      clr = 0.01;
-      lipHeight = 3.75;
-      label_thickness = 3;
-      ratio=label_thickness/(label_size.y+labelCornerRadius);
-      cupLipOffset = -lipHeight/2-label_thickness/2-labelCornerRadius;
+      underCupLip(
+        num_x = num_x,
+        num_y = num_y,
+        num_z = num_z,
+        label_settings=label_settings,
+        wall_thickness=wall_thickness,
+        vertical_separator_positions = vertical_separator_positions,
+        horizontal_separator_positions = horizontal_separator_positions,
+        lip_style=lip_style
+      );
       
-      intersection() {
-        translate([0, 0, cupLipOffset])
-          tz(gf_zpitch * num_z - fudgeFactor * 2)
-          cupLip(
-          num_x = num_x,
-          num_y = num_y,
-          lipStyle = lip_style,
-          wall_thickness = wall_thickness);
-        
+      
+      difference() {
 //        gridfinity_label(
 //        num_x = num_x,
 //        num_y = num_y,
@@ -998,42 +1023,32 @@ module partitioned_cavity(num_x, num_y, num_z,
 //        vertical_separator_positions = vertical_separator_positions,
 //        horizontal_separator_positions = horizontal_separator_positions,
 //        label_settings = label_settings);
-      }
-      
-      difference() {
-        gridfinity_label(
-        num_x = num_x,
-        num_y = num_y,
-        zpoint = zpoint,
-        vertical_separator_positions = vertical_separator_positions,
-        horizontal_separator_positions = horizontal_separator_positions,
-        label_settings = label_settings);
-        
-        translate([0, 0, cupLipOffset])
-          tz(gf_zpitch * num_z - fudgeFactor * 2)
-          minkowski() {
-            cupLip(
-            num_x = num_x,
-            num_y = num_y,
-            lipStyle = lip_style,
-            wall_thickness = wall_thickness);
-            cylinder(h=0.001, r=clr);
-          }
-        
-        difference() {
-          grid_block(
-            num_x, num_y, num_z,
-            cupBase_settings = cupBase_settings,
-            wall_thickness = wall_thickness,
-            lipStyle = lip_style,
-            filledin = false);
-          
-          basic_cavity(num_x, num_y, num_z,
-          cupBase_settings=cupBase_settings,
-          wall_thickness=wall_thickness+clr,
-          lip_style=lip_style, sliding_lid_settings=sliding_lid_settings, zClearance=zClearance);
-          
-        }
+//
+//        translate([0, 0, cupLipOffset])
+//          tz(gf_zpitch * num_z - fudgeFactor * 2)
+//          minkowski() {
+//            cupLip(
+//            num_x = num_x,
+//            num_y = num_y,
+//            lipStyle = lip_style,
+//            wall_thickness = wall_thickness);
+//            cylinder(h=0.001, r=clr);
+//          }
+
+//        difference() {
+//          grid_block(
+//            num_x, num_y, num_z,
+//            cupBase_settings = cupBase_settings,
+//            wall_thickness = wall_thickness,
+//            lipStyle = lip_style,
+//            filledin = false);
+//
+//          basic_cavity(num_x, num_y, num_z,
+//          cupBase_settings=cupBase_settings,
+//          wall_thickness=wall_thickness+clr,
+//          lip_style=lip_style, sliding_lid_settings=sliding_lid_settings, zClearance=zClearance);
+//
+//        }
       }
     }
   }
