@@ -7,9 +7,9 @@ use <modules/module_gridfinity_frame_connectors.scad>
 // Plate Style
 Base_Plate_Options = "default";//[default:Efficient base, cnclaser:CNC or Laser cut]
 // X dimension. grid units (multiples of 42mm) or mm.
-Width = [2, 0]; //0.1
+Width = [1, 0]; //0.1
 // Y dimension. grid units (multiples of 42mm) or mm.
-Depth = [1, 0]; //0.1
+Depth = [4, 0]; //0.1
 oversize_method = "fill"; //[crop, fill]
 position_fill_grid_x = "near";//[near, center, far]
 position_fill_grid_y = "near";//[near, center, far]
@@ -304,3 +304,125 @@ else
       connectorFilamentLength=Connector_Filament_Length);
   }
 }
+
+
+
+module shelf() {
+  width = Width[0]*pitch[0];
+  depth = Depth[0]*pitch[0];
+  back_thick = 4.6;
+  thick = 3;
+  height = 4;
+  fix=0.01;
+  gap=0.5;
+  r=plate_corner_radius;
+  
+  magnet_d = 6.5;
+  magnet_h = 3.0;
+  magnet_z_offset = -5;
+  magnet_y_offsets = [0.3, -0.3, 0.9, -0.9];
+  
+
+  
+  module magnet() {
+      cylinder(d=magnet_d, h=magnet_h);
+      translate([0,-magnet_d/2,0])
+      cube([magnet_d/2+gap,magnet_d, magnet_h]);
+  }
+  
+  module magnet_cavity() {
+    translate([-(back_thick-magnet_h)/2,0,0])
+    translate([0,0,magnet_z_offset])
+    translate([0,0,-magnet_d/2])
+    translate([0,0,width-r])
+    translate([back_thick,0,0])
+    translate([gap,0,0])
+    translate([width/2,0,0])
+    rotate([0,-90,0])
+    #magnet();
+    
+  }
+  
+  module magnet_cavity_transform() {
+    for (i = magnet_y_offsets) {
+      translate([0,i*depth/2,0])
+      children();
+    }
+  }
+  
+  module base() {
+    translate([-width/2,-depth/2,0])
+    translate([0,0,-thick])
+    linear_extrude(thick)
+    minkowski() {
+      offset(delta=-r)
+      square([ width,depth]);
+      union() {
+        circle(r=r);
+        translate([0,-r])
+        square([r,r*2]);
+      }
+    }
+  }
+  
+  module back() {
+    translate([width/2,-depth/2-gap,-thick])
+    cube([back_thick+gap, depth+gap*2, thick+height]);
+
+    translate([width/2+gap,-depth/2-gap,-thick])
+    cube([back_thick, depth+gap*2, width+gap+back_thick-r]);
+  }
+  
+  module side() {
+    translate([0,depth/2,0])
+    translate([-width/2+r,0,0])
+    translate([0,0,-thick])
+    cube([width+back_thick-r+gap,thick+gap, thick+height]);
+    
+    translate([0,depth/2+gap,0])
+    hull() {
+      translate([-width/2+r,0,0])
+      translate([0,0,-thick])
+      cube([width+back_thick-r+gap,thick, thick+height]);
+      
+      translate([width/2,0,0])
+      translate([0,0,width+gap-thick+back_thick-r])
+      translate([0,0,-fix])
+      translate([gap,0,0])
+      cube([back_thick,thick, fix]);
+    }
+  }
+  
+  module close_hole() {
+    translate([0,0,-thick])
+    translate([width/2,depth/2])
+    translate([-r,-r,0])
+    difference() {
+      cube([r,r,thick+height]);
+      translate([0,0,-fix])
+      cylinder(r=r, h=thick+height+fix*2);
+    }
+  }
+  
+  base();
+  
+  difference() {
+    back();
+    
+    magnet_cavity_transform()
+    magnet_cavity();
+  }
+  
+  side();
+  close_hole();
+  
+  mirror([0,1,0]) {
+    side();
+    close_hole();
+  }
+
+  
+}
+
+shelf();
+
