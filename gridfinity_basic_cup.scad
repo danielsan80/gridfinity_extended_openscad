@@ -14,11 +14,11 @@ use <modules/module_gridfinity_block.scad>
 /*<!!start gridfinity_basic_cup!!>*/
 /* [General Cup] */
 // X dimension. grid units (multiples of 42mm) or mm.
-width = [2, 0]; //0.1
+width = [1, 0]; //0.1
 // Y dimension. grid units (multiples of 42mm) or mm.
 depth = [1, 0]; //0.1
 // Z dimension excluding. grid units (multiples of 7mm) or mm.
-height = [3, 0]; //0.1
+height = [12, 0]; //0.1
 // Fill in solid block (overrides all following options)
 filled_in = "disabled"; //[disabled, enabled, enabledfilllip:"Fill cup and lip"]
 // Wall thickness of outer walls. default, height < 8 0.95, height < 16 1.2, height > 16 1.6 (Zack's design is 0.95 mm)
@@ -28,7 +28,7 @@ headroom = 0.8; // 0.1
 
 /* [Cup Lip] */
 // Style of the cup lip
-lip_style = "normal";  // [ normal, reduced, reduced_double, minimum, none:not stackable ]
+lip_style = "reduced";  // [ normal, reduced, reduced_double, minimum, none:not stackable ]
 // Below this the inside of the lip will be reduced for easier access.
 lip_side_relief_trigger = [1,1]; //0.1
 // Create a relief in the lip
@@ -36,7 +36,7 @@ lip_top_relief_height = -1; // 0.1
 // how much of the lip to retain on each end
 lip_top_relief_width = -1; // 0.1
 // add a notch to the lip to prevent sliding.
-lip_top_notches  = true;
+lip_top_notches  = false;
 // enable lip clip for connection cups
 lip_clip_position = "disabled"; //[disabled, intersection, center_wall, both]
 //allow stacking when bin is not multiples of 42
@@ -87,9 +87,9 @@ divider_slot_spanning = 2;
 
 /* [Base] */
 // Enable magnets
-enable_magnets = true;
+enable_magnets = false;
 // Enable screws
-enable_screws = true;
+enable_screws = false;
 //size of magnet, diameter and height. Zack's original used 6.5 and 2.4
 magnet_size = [6.5, 2.4];  // .1
 //create relief for magnet removal
@@ -108,7 +108,7 @@ cavity_floor_radius = -1;// .1
 // Efficient floor option saves material and time, but the internal floor is not flat
 efficient_floor = "off";//[off,on,rounded,smooth]
 // Enable to subdivide bottom pads to allow half-cell offsets
-half_pitch = false;
+half_pitch = true;
 // Removes the internal grid from base the shape
 flat_base = "off"; // [off, gridfinity:gridfinity stackable, rounded]
 // Remove floor to create a vertical spacer
@@ -126,7 +126,7 @@ label_style = "disabled"; //[disabled: no label, normal:normal, gflabel:gflabel 
 // Include overhang for labeling (and specify left/right/center justification)
 label_position = "left"; // [left, right, center, leftchamber, rightchamber, centerchamber]
 // Width, Depth, Height, Radius. Width in Gridfinity units of 42mm, Depth and Height in mm, radius in mm. Width of 0 uses full width. Height of 0 uses Depth, height of -1 uses depth*3/4. 
-label_size = [0,14,0,0.6]; // 0.01
+label_size = [0,10,0,0.6]; // 0.01
 // Size in mm of relief where appropriate. Width, depth, height, radius
 label_relief = [0,0,0,0.6]; // 0.1
 // wall to enable on, front, back, left, right. 0: disabled; 1: enabled;
