@@ -28,7 +28,7 @@ headroom = 0.8; // 0.1
 
 /* [Cup Lip] */
 // Style of the cup lip
-lip_style = "normal";  // [ normal, reduced, reduced_double, minimum, none:not stackable ]
+lip_style = "reduced_double";  // [ normal, reduced, reduced_double, minimum, none:not stackable ]
 // Below this the inside of the lip will be reduced for easier access.
 lip_side_relief_trigger = [1,1]; //0.1
 // Create a relief in the lip
@@ -36,7 +36,7 @@ lip_top_relief_height = -1; // 0.1
 // how much of the lip to retain on each end
 lip_top_relief_width = -1; // 0.1
 // add a notch to the lip to prevent sliding.
-lip_top_notches  = true;
+lip_top_notches  = false;
 // enable lip clip for connection cups
 lip_clip_position = "disabled"; //[disabled, intersection, center_wall, both]
 //allow stacking when bin is not multiples of 42
