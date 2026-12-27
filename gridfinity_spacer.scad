@@ -8,8 +8,8 @@ use <modules/module_gridfinity_block.scad>
 /* [Spacer] */
 // 1x1x3 for the CR2450 box, 1x2x5 or 2x2x5 for the 9V one
 width = [1, 0]; //0.1
-depth = [1, 0]; //0.1
-height = [3, 0]; //0.1
+depth = [2, 0]; //0.1
+height = [5, 0]; //0.1
 half_pitch = true;
 lip_style = "reduced"; // [ normal, reduced, minimum, none:not stackable ]
 
