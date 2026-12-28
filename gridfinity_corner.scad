@@ -13,6 +13,7 @@ height = [3, 0]; //0.1
 wall_thickness = 0; // 0.05
 lip_style = "reduced_double"; // [ normal, reduced, reduced_double, minimum, none:not stackable ]
 
+
 /* [Quality] */
 fa = 6;
 fs = 0.4;
@@ -35,7 +36,7 @@ module box(width, depth) {
       magnetSize = [0, 0],
       screwSize = [0, 0],
       cavityFloorRadius = 0,
-      halfPitch = false),
+      halfPitch = true),
     divider_wall_removable_settings = DividerRemovableSettings(enabled = false),
     lip_settings = LipSettings(lipStyle = lip_style, lipNotch = false));
 }
